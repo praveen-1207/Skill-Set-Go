@@ -1,0 +1,19 @@
+fastapi==0.141.1
+uvicorn[standard]==0.52.4
+pydantic==2.12.5
+pydantic-settings==2.15.0
+email-validator==2.3.0
+supabase==2.31.0
+python-dotenv==1.2.3
+python-multipart==0.0.32
+httpx==0.28.1
+pyjwt==2.13.0
+pypdf==6.16.1
+python-docx==1.2.0
+pytest==9.1.1
+
+# Phase 4+
+crewai==1.15.17
+# NOTE: supabase>=2.31.0 uses httpx>=0.28, which matches crewai's own
+# requirement — verified with `pip check` (no conflicts) as of this writing.
+# If you bump either package, re-run `pip check` before deploying.

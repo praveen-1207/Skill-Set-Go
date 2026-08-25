@@ -1,0 +1,8 @@
+@import "tailwindcss";
+
+@theme {
+  --color-strong: #16a34a;   /* green — strong/completed */
+  --color-improve: #eab308;  /* yellow — needs improvement */
+  --color-critical: #dc2626; /* red — critical gap */
+  --color-info: #2563eb;     /* blue — informational */
+}

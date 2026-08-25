@@ -1,0 +1,25 @@
+version: "3.9"
+
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    env_file:
+      - ./backend/.env
+    volumes:
+      - ./backend/app:/app/app  # live reload during local dev
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+
+# Note: Supabase (DB, Auth, Storage) is a managed cloud service in this
+# project — it is NOT run locally via this compose file. Point both
+# services at your real Supabase project via their respective .env files.
+# If you want a fully local stack, run the Supabase CLI's local dev
+# environment separately (`supabase start`) and point SUPABASE_URL at it.
